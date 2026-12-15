@@ -5,6 +5,14 @@
 A GPU memory (VRAM) meter for the Omarchy status bar, with a list of the programs
 using the most VRAM and a one-click Game / Godot Mode.
 
+## Screenshots
+
+<img src="assets/screenshots/panel.png" alt="The Cornerstone GPU panel showing AMD VRAM use, Game / Godot Mode and the top VRAM holders" width="350">
+
+The panel on the author's desktop: VRAM use, Game / Godot mode and the biggest VRAM holders.
+
+Taken on the author's Omarchy desktop with real data.
+
 ## What it does
 
 - **Bar pill**: the VRAM in use as a percentage. It turns amber at 80% and red at 90%.
