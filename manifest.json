@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "Kush Beaver Productionz",
   "license": "MIT",
-  "description": "Live VRAM meter in the bar, per-process VRAM breakdown, one-click local AI VRAM reclaim, and Game / Dev Mode toggle.",
+  "description": "Live VRAM meter in the bar, per-process VRAM breakdown, one-click local AI VRAM reclaim, and Game / Godot Mode toggle.",
   "kinds": [
     "service",
     "bar-widget"

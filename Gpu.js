@@ -66,11 +66,24 @@ function parseSnapshot(text) {
   }
 }
 
+// The background units Game / Godot Mode may stop: only the ones that are
+// running right now, so the toast never claims something was unloaded when
+// it was not there (for example on a machine without local speech models).
+function unitsToStop(active) {
+  var a = active || {}
+  var out = []
+  if (a.qwen) out.push("cornerstone-stt-qwen.service")
+  if (a.whisper) out.push("cornerstone-stt-gpu.service")
+  if (a.lanMouse) out.push("lan-mouse.service")
+  return out
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     fmtMb: fmtMb,
     friendlyProc: friendlyProc,
     severity: severity,
-    parseSnapshot: parseSnapshot
+    parseSnapshot: parseSnapshot,
+    unitsToStop: unitsToStop
   }
 }

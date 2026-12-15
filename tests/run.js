@@ -56,4 +56,13 @@ assert.equal(unified.hasLocalStt, false)
 
 assert.equal(Gpu.parseSnapshot("{"), null)
 
+// Game Mode only stops the units that are running (never a missing one)
+assert.deepEqual(Gpu.unitsToStop({ qwen: false, whisper: false, lanMouse: false }), [])
+assert.deepEqual(Gpu.unitsToStop({ qwen: true, whisper: false, lanMouse: false }), ["cornerstone-stt-qwen.service"])
+assert.deepEqual(
+  Gpu.unitsToStop({ qwen: true, whisper: true, lanMouse: true }),
+  ["cornerstone-stt-qwen.service", "cornerstone-stt-gpu.service", "lan-mouse.service"]
+)
+assert.deepEqual(Gpu.unitsToStop(), [])
+
 console.log("PASS cornerstone.gpu unit tests")
