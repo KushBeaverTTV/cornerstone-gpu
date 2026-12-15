@@ -74,11 +74,15 @@ Item {
     runCmd(["systemctl", "--user", active ? "stop" : "start", unit + ".service"])
   }
 
+  // Only the speech units that exist here are touched (hasLocalStt); a unit
+  // that is not installed is never started or stopped.
   function freeDictationVram() {
-    runCmd(["systemctl", "--user", "stop", "cornerstone-stt-qwen.service", "cornerstone-stt-gpu.service"])
+    var stopUnits = Gpu.unitsToStop({ qwen: qwenActive, whisper: whisperActive, lanMouse: false })
+    if (stopUnits.length > 0) runCmd(["systemctl", "--user", "stop"].concat(stopUnits))
   }
 
   function restoreDictationVram() {
+    if (!hasLocalStt) return
     runCmd(["systemctl", "--user", "start", "cornerstone-stt-gpu.service", "cornerstone-stt-qwen.service"])
   }
 
@@ -88,11 +92,11 @@ Item {
       restoreWhisper = whisperActive
       restoreLanMouse = lanMouseActive
       gameMode = true
-      var stopUnits = ["cornerstone-stt-qwen.service", "cornerstone-stt-gpu.service"]
-      if (lanMouseActive) stopUnits.push("lan-mouse.service")
-      runCmd(["systemctl", "--user", "stop"].concat(stopUnits))
+      var stopUnits = Gpu.unitsToStop({ qwen: qwenActive, whisper: whisperActive, lanMouse: lanMouseActive })
+      if (stopUnits.length > 0) runCmd(["systemctl", "--user", "stop"].concat(stopUnits))
+      var sttNote = (qwenActive || whisperActive) ? "Local GPU STT unloaded" : "No local GPU STT was running"
       Quickshell.execDetached(["omarchy-shell", "dynamic-island", "toast",
-        "Game / Godot Mode ON", "Local GPU STT unloaded" + (lanMouseActive ? " · LAN Mouse paused" : ""), "󰊗", "green"])
+        "Game / Godot Mode ON", sttNote + (lanMouseActive ? " · LAN Mouse paused" : ""), "󰊗", "green"])
     } else {
       gameMode = false
       var startUnits = []

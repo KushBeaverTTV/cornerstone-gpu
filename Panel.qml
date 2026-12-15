@@ -44,6 +44,7 @@ Panel {
   readonly property string gpuName: service ? service.gpuName : ""
   readonly property bool unified: service ? service.unified : false
   readonly property bool hasLocalStt: service ? service.hasLocalStt : true
+  readonly property bool hasLanMouse: service ? service.hasLanMouse : false
   readonly property real usedMb: service ? service.usedMb : 0
   readonly property real totalMb: service ? service.totalMb : 0
   readonly property int percent: service ? service.percent : 0
@@ -67,7 +68,9 @@ Panel {
   property bool watching: false
   property int cursor: -1
   readonly property var quickActions: {
-    var list = [{ id: "gameMode", label: gameMode ? "Game / Godot Mode: ON (click to restore)" : (hasLocalStt ? "Game / Godot Mode (unload AI STT + pause LAN Mouse)" : "Game / Focus Mode (pause LAN Mouse)") }]
+    var hint = (hasLocalStt && hasLanMouse) ? "unload AI STT + pause LAN Mouse"
+      : (hasLocalStt ? "unload AI STT" : (hasLanMouse ? "pause LAN Mouse" : ""))
+    var list = [{ id: "gameMode", label: gameMode ? "Game / Godot Mode: ON (click to restore)" : "Game / Godot Mode" + (hint ? " (" + hint + ")" : "") }]
     if (hasLocalStt) {
       if (qwenActive || whisperActive)
         list.push({ id: "freeStt", label: "Unload local STT from GPU (frees ~4.2 GB)" })
